@@ -15,7 +15,20 @@ jobs:
   ci:
     name: Build & Verify (Vite + React)
     runs-on: ubuntu-latest
+    outputs:
+      has_vercel_token: ${{ steps.check_token.outputs.has_token }}
     steps:
+      - name: Check optional Vercel CLI token
+        id: check_token
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -37,7 +50,7 @@ jobs:
   deploy-preview:
     name: Deploy Preview to Vercel
     needs: ci
-    if: github.event_name == 'pull_request' && secrets.VERCEL_TOKEN != ''
+    if: github.event_name == 'pull_request' && needs.ci.outputs.has_vercel_token == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -67,7 +80,7 @@ jobs:
   deploy-production:
     name: Deploy Production to Vercel
     needs: ci
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && secrets.VERCEL_TOKEN != ''
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && needs.ci.outputs.has_vercel_token == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
