@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Lexend', 'Segoe UI', Arial, sans-serif;
+  --color-paper: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-border: #d5e2ee;
+  --color-ink: #12365a;
+  --color-bank: #2366a3;
+  --color-mid: #508ead;
+  --color-ice: #dceaf4;
+  --color-text: #202b38;
+  --color-ink-soft: #4b5d70;
+  --color-muted: #6e7f91;
+  --color-alert: #b85c28;
+
+  /* Compatibility aliases mapped to the academic-blue palette */
+  --color-sky-50: #eef5fa;
+  --color-sky-100: #dceaf4;
+  --color-sky-200: #9ec0d9;
+  --color-sky-300: #508ead;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clean light-blue academic canvas */
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 88% 8%, rgba(220, 234, 244, 0.55) 0%, rgba(247, 249, 252, 0) 70%),
+    radial-gradient(ellipse 65% 50% at 10% 95%, rgba(220, 234, 244, 0.35) 0%, rgba(247, 249, 252, 0) 65%);
+}
+
+/* Understated academic-blue washes */
+.wash-right {
+  background: radial-gradient(ellipse 52% 72% at 100% 50%, rgba(35, 102, 163, 0.08) 0%, rgba(80, 142, 173, 0.04) 45%, rgba(247, 249, 252, 0) 80%);
+}
+.wash-tr {
+  background: radial-gradient(ellipse 32% 36% at 100% 0%, rgba(35, 102, 163, 0.08) 0%, rgba(220, 234, 244, 0.25) 45%, rgba(247, 249, 252, 0) 85%);
+}
+.wash-bl {
+  background: radial-gradient(ellipse 34% 38% at 0% 100%, rgba(35, 102, 163, 0.07) 0%, rgba(220, 234, 244, 0.22) 45%, rgba(247, 249, 252, 0) 85%);
+}
+
+/* Display typography tuned for Lexend + Vietnamese diacritics */
+.tight { letter-spacing: -0.02em; line-height: 1.15; }
+
+/* KaTeX formulas inherit container color and render Vietnamese \text{} cleanly in Lexend */
+.katex { font-size: 1.05em; color: inherit; }
+.katex .text,
+.katex .mord.text {
+  font-family: var(--font-sans) !important;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Subtle highlighter sweep utility */
+.highlighter-mark {
+  position: relative;
+  display: inline;
+  padding: 0.04em 0.24em;
+  margin: 0 -0.04em;
+  border-radius: 0.25cqw;
+  color: var(--color-ink);
+  background-repeat: no-repeat;
+  background-image: linear-gradient(
+    102deg,
+    rgba(220, 234, 244, 0.45) 0%,
+    rgba(220, 234, 244, 0.85) 95%,
+    rgba(220, 234, 244, 0.45) 100%
+  );
+  background-position: 0 60%;
+  background-size: 100% 86%;
+  transition: background-size 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlighter-mark[data-active='false'] {
+  background-size: 0% 86%;
+}
+
+/* Thin scrollbar for overview modal */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlighter-mark {
+    transition: none;
+  }
+}
+
+/* Inline Edit Mode outlines inside the 16:9 slide stage */
+.slide-edit-mode [data-editable-key] {
+  cursor: text;
+  border-radius: 0.25cqw;
+  transition: outline-color 120ms ease, background-color 120ms ease;
+}
+
+.slide-edit-mode [data-editable-kind='tex'] {
+  cursor: pointer;
+}
+
+.slide-edit-mode [data-editable-key]:hover {
+  outline: 1.5px dashed rgba(35, 102, 163, 0.55);
+  outline-offset: 2px;
+  background-color: rgba(220, 234, 244, 0.25);
+}
+
+.slide-edit-mode [data-editable-key]:focus {
+  outline: 2px solid #2366a3;
+  outline-offset: 2px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.slide-edit-mode [data-edited='1'] {
+  outline: 1.5px dashed rgba(217, 119, 6, 0.55);
+  outline-offset: 2px;
+}
+
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
