@@ -20,8 +20,8 @@ function emptyPayload(): SlideEditsPayload {
   return { version: 1, updatedAt: null, edits: {} }
 }
 
-function hasBlobToken(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim())
+function hasBlobStore(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim() || process.env.BLOB_STORE_ID?.trim())
 }
 
 function sha256(value: string): Buffer {
@@ -58,7 +58,7 @@ function sanitizeEditsMap(raw: unknown): SlideEditsMap | null {
 }
 
 export async function GET(): Promise<Response> {
-  if (!hasBlobToken()) {
+  if (!hasBlobStore()) {
     return new Response(JSON.stringify(emptyPayload()), { status: 200, headers: NO_STORE_HEADERS })
   }
 
@@ -113,7 +113,7 @@ export async function POST(request: Request): Promise<Response> {
       })
     }
 
-    if (!hasBlobToken()) {
+    if (!hasBlobStore()) {
       return new Response(JSON.stringify({ ok: false, error: 'blob_not_configured' }), {
         status: 503,
         headers: NO_STORE_HEADERS,
